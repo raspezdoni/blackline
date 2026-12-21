@@ -1,0 +1,659 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLACKLINE — Мужской стиль</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+  --bg: #111210;
+  --panel: #191a17;
+  --cream: #e9e5db;
+  --muted: #898981;
+  --accent: #b69a70;
+  --line: #30312c;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'Manrope', sans-serif;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container {
+  width: min(1180px, 88%);
+  margin: auto;
+}
+
+/* HEADER */
+
+header {
+  height: 90px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 5px;
+}
+
+.logo span { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+}
+
+.nav-links a {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+  transition: .3s;
+}
+
+.nav-links a:hover { color: var(--accent); }
+
+.nav-button {
+  border: 1px solid var(--accent);
+  padding: 13px 22px;
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  transition: .3s;
+}
+
+.nav-button:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 680px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "B";
+  position: absolute;
+  right: 3%;
+  top: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 650px;
+  line-height: 1;
+  color: rgba(255,255,255,.018);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 100px 0;
+  animation: reveal 1s ease;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: 5px;
+  font-weight: 700;
+}
+
+.hero h1 {
+  font-size: clamp(60px, 9vw, 112px);
+  line-height: .99;
+  letter-spacing: -6px;
+  font-weight: 600;
+  margin: 38px 0 25px;
+}
+
+.hero h1 em {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.hero-description {
+  max-width: 420px;
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: #151511;
+  padding: 19px 29px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-top: 38px;
+  transition: .3s;
+}
+
+.primary-button:hover {
+  background: var(--cream);
+  transform: translateY(-3px);
+}
+
+/* INTRO */
+
+.intro {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 30px 0;
+}
+
+.intro-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.intro-item {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+.intro-item span { color: var(--accent); }
+
+/* SECTION */
+
+section { padding: 115px 0; }
+
+.section-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 55px;
+  gap: 30px;
+}
+
+.section-number {
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: clamp(38px, 5vw, 64px);
+  font-weight: 600;
+  letter-spacing: -3px;
+  line-height: 1.1;
+}
+
+.section-title em {
+  font-family: 'Playfair Display', serif;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.section-note {
+  max-width: 300px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* SERVICES */
+
+.service-list {
+  border-top: 1px solid var(--line);
+}
+
+.service {
+  display: grid;
+  grid-template-columns: 65px 1fr auto;
+  gap: 25px;
+  align-items: center;
+  padding: 30px 10px;
+  border-bottom: 1px solid var(--line);
+  transition: .3s;
+}
+
+.service:hover {
+  padding-left: 24px;
+  background: rgba(255,255,255,.025);
+}
+
+.service-number {
+  color: var(--accent);
+  font-size: 11px;
+}
+
+.service h3 {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.service p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.service-price {
+  color: var(--accent);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+/* VISUAL PLACEHOLDERS */
+
+.visual-section { background: var(--panel); }
+
+.visual-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.visual-card {
+  min-height: 290px;
+  background: #20211d;
+  border: 1px solid #34352f;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  transition: .4s;
+}
+
+.visual-card::before {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border: 1px solid rgba(182,154,112,.15);
+  transform: rotate(45deg);
+}
+
+.visual-card:hover {
+  border-color: var(--accent);
+  background: #25251f;
+}
+
+.visual-label {
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: 4px;
+  position: relative;
+  z-index: 1;
+}
+
+.visual-title {
+  margin-top: 18px;
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  position: relative;
+  z-index: 1;
+}
+
+.visual-small {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ABOUT */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.about-text {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+}
+
+.about-quote {
+  border-left: 2px solid var(--accent);
+  padding: 25px 30px;
+  margin-top: 30px;
+  color: var(--cream);
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  line-height: 1.5;
+}
+
+/* CONTACT */
+
+.contact {
+  background: #e9e5db;
+  color: #171813;
+  text-align: center;
+  padding: 110px 0;
+}
+
+.contact .section-number { color: #92764e; }
+
+.contact .section-title { color: #171813; }
+
+.contact p {
+  color: #77766e;
+  font-size: 13px;
+  margin-top: 22px;
+}
+
+.contact .primary-button {
+  background: #171813;
+  color: var(--cream);
+}
+
+.contact .primary-button:hover {
+  background: #92764e;
+}
+
+footer {
+  padding: 35px 0;
+  border-top: 1px solid var(--line);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.footer-copy {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* ANIMATION */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* MOBILE */
+
+@media(max-width:750px) {
+  header { height: 75px; }
+  .nav-links { display: none; }
+  .nav-button { padding: 11px 13px; font-size: 9px; }
+  .hero { min-height: 610px; }
+  .hero h1 { letter-spacing: -3px; }
+  .hero::after { font-size: 380px; right: -15%; top: 20%; }
+  .intro-inner { flex-wrap: wrap; }
+  .intro-item { width: 45%; }
+  section { padding: 80px 0; }
+  .section-top { display: block; }
+  .section-note { margin-top: 22px; }
+  .service { grid-template-columns: 30px 1fr auto; gap: 12px; }
+  .service h3 { font-size: 15px; }
+  .service-price { font-size: 15px; }
+  .visual-grid { grid-template-columns: 1fr; }
+  .visual-card { min-height: 230px; }
+  .about-grid { grid-template-columns: 1fr; gap: 30px; }
+  .footer-inner { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">BLACK<span>LINE</span></a>
+
+    <nav class="nav-links">
+      <a href="#services">УСЛУГИ</a>
+      <a href="#visual">АТМОСФЕРА</a>
+      <a href="#about">О НАС</a>
+    </nav>
+
+    <a href="#contact" class="nav-button">ЗАПИСЬ <span>↗</span></a>
+  </div>
+</header>
+
+<main>
+
+<div class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="eyebrow">EST. FOR YOUR STYLE — PREMIUM BARBERSHOP</div>
+
+      <h1>
+        СТИЛЬ.<br>
+        ХАРАКТЕР.<br>
+        <em>BLACKLINE.</em>
+      </h1>
+
+      <p class="hero-description">
+        Мужской стиль начинается с деталей.
+        Пространство, где классика встречается
+        с современным подходом к индивидуальности.
+      </p>
+
+      <a href="#services" class="primary-button">
+        ОТКРЫТЬ УСЛУГИ &nbsp; ↗
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="intro">
+  <div class="container intro-inner">
+    <div class="intro-item"><span>01</span> / ИНДИВИДУАЛЬНОСТЬ</div>
+    <div class="intro-item"><span>02</span> / МАСТЕРСТВО</div>
+    <div class="intro-item"><span>03</span> / ВНИМАНИЕ К ДЕТАЛЯМ</div>
+    <div class="intro-item"><span>04</span> / ТВОЙ СТИЛЬ</div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="container reveal">
+
+    <div class="section-top">
+      <div>
+        <div class="section-number">01 — НАПРАВЛЕНИЯ</div>
+        <h2 class="section-title">ИСКУССТВО<br><em>МУЖСКОГО СТИЛЯ.</em></h2>
+      </div>
+      <p class="section-note">
+        Ничего лишнего. Только внимание
+        к деталям, профессиональный подход
+        и результат, который говорит сам за себя.
+      </p>
+    </div>
+
+    <div class="service-list">
+
+      <div class="service">
+        <div class="service-number">01</div>
+        <div>
+          <h3>Мужская стрижка</h3>
+          <p>Индивидуальная форма и чистая работа.</p>
+        </div>
+        <div class="service-price">1 500 ₽</div>
+      </div>
+
+      <div class="service">
+        <div class="service-number">02</div>
+        <div>
+          <h3>Оформление бороды</h3>
+          <p>Форма, контур и внимание к деталям.</p>
+        </div>
+        <div class="service-price">900 ₽</div>
+      </div>
+
+      <div class="service">
+        <div class="service-number">03</div>
+        <div>
+          <h3>Полный комплекс</h3>
+          <p>Стрижка и оформление бороды.</p>
+        </div>
+        <div class="service-price">2 100 ₽</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="visual-section" id="visual">
+  <div class="container reveal">
+
+    <div class="section-top">
+      <div>
+        <div class="section-number">02 — ВИЗУАЛЬНАЯ КОНЦЕПЦИЯ</div>
+        <h2 class="section-title">ЭСТЕТИКА<br><em>BLACKLINE.</em></h2>
+      </div>
+      <p class="section-note">
+        Пространство для визуальной презентации
+        интерьера, атмосферы и индивидуального
+        стиля бренда.
+      </p>
+    </div>
+
+    <div class="visual-grid">
+
+      <div class="visual-card">
+        <div class="visual-label">01 / INTERIOR</div>
+        <div class="visual-title">ФОТО ИНТЕРЬЕРА</div>
+        <div class="visual-small">МЕСТО ДЛЯ ФОТО ПРИМЕРА</div>
+      </div>
+
+      <div class="visual-card">
+        <div class="visual-label">02 / DETAILS</div>
+        <div class="visual-title">ФОТО ДЕТАЛЕЙ</div>
+        <div class="visual-small">МЕСТО ДЛЯ ФОТО ПРИМЕРА</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container reveal about-grid">
+
+    <div>
+      <div class="section-number">03 — ФИЛОСОФИЯ</div>
+      <h2 class="section-title">
+        МЕНЬШЕ<br>
+        ЛИШНЕГО.<br>
+        <em>БОЛЬШЕ СТИЛЯ.</em>
+      </h2>
+    </div>
+
+    <div>
+      <p class="about-text">
+        BLACKLINE — концепция современного мужского
+        пространства. Здесь важна каждая деталь:
+        от первого впечатления до финального результата.
+        Стиль не нуждается в лишних словах.
+      </p>
+
+      <div class="about-quote">
+        «Настоящий стиль
+        начинается с отношения к деталям».
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container reveal">
+    <div class="section-number">04 — СЛЕДУЮЩИЙ ШАГ</div>
+
+    <h2 class="section-title">
+      ТВОЙ СТИЛЬ.<br>
+      <em>ТВОЁ ВРЕМЯ.</em>
+    </h2>
+
+    <p>
+      Свяжись с нами, чтобы узнать подробности
+      и договориться о визите.
+    </p>
+
+    <a href="https://t.me/your_business_contact"
+       class="primary-button" target="_blank">
+       СВЯЗАТЬСЯ С НАМИ &nbsp; ↗
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div class="logo">BLACK<span>LINE</span></div>
+    <div class="footer-copy">
+      © 2026 BLACKLINE. DEMO PROJECT.
+    </div>
+    <div class="footer-copy">DESIGNED WITH ATTENTION.</div>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, {threshold: 0.12});
+
+document.querySelectorAll('.reveal').forEach(el => {
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
